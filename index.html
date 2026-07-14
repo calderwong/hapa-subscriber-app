@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hapa.ai // Subscriber Client Node</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- hls.js for playing HLS streams -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo"></div>
+      <div class="brand-title">HAPA.AI</div>
+      <div class="brand-subtitle">// SUBSCRIBER CLIENT NODE</div>
+      <a href="../hapa-live-app/index.html" target="_blank" class="hapa-btn" style="margin-left: 2rem; text-decoration: none; display: inline-flex; align-items: center; font-size: 0.7rem; padding: 0.4rem 0.8rem;">STAGING TERMINAL ↗</a>
+    </div>
+
+    <div class="header-readouts">
+      <div class="readout-item">
+        <div class="readout-label">CONNECTION STATUS</div>
+        <div class="readout-val status-online">
+          <span class="status-dot"></span>SUBSCRIBED
+        </div>
+      </div>
+      <div class="readout-item">
+        <div class="readout-label">BITRATE</div>
+        <div class="readout-val" id="telemetryBitrate">0.0 Mbps</div>
+      </div>
+      <div class="readout-item">
+        <div class="readout-label">FPS</div>
+        <div class="readout-val">60 FPS</div>
+      </div>
+      <div class="readout-item">
+        <div class="readout-label">STREAM UPTIME</div>
+        <div class="readout-val" id="telemetryUptime">00:00:00</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN COCKPIT -->
+  <main class="cockpit">
+
+    <!-- LEFT PANEL: STREAM FEED -->
+    <section class="left-panel">
+
+      <!-- VIDEO FEED -->
+      <div class="video-container hapa-panel" data-variant="notch">
+        <div class="panel-head">
+          <span>[ MIRRORED STREAM // CONSUMER NODE ]</span>
+          <span class="stream-source-label" id="activeSourceLabel">LOCAL HLS ENDPOINT</span>
+        </div>
+
+        <div class="viewport-wrapper">
+          <video id="livePlayer" autoplay muted playsinline controls></video>
+
+          <!-- FALLBACK OVERLAY -->
+          <div class="fallback-overlay" id="fallbackOverlay">
+            <div class="fallback-content">
+              <div class="fallback-icon"></div>
+              <h3>WAITING FOR BROADCAST STREAM...</h3>
+              <p>Staging Node stream is currently offline. Running fallback loop.</p>
+              <span class="fallback-badge">OFFLINE REPLAY</span>
+            </div>
+          </div>
+
+          <!-- PHONE CAM PIP OVERLAY -->
+          <div class="phone-pip-overlay" id="phonePipOverlay">
+            <div class="pip-header">
+              <span class="pip-dot"></span>PHONE_CAM_FEED
+            </div>
+            <div class="pip-body">
+              <div class="pip-mock-video">
+                <div class="grid-lines"></div>
+                <div class="pip-scanline"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFORMATION METADATA BAR -->
+        <div class="stream-meta-footer">
+          <div class="meta-item">
+            <span class="meta-label">SOURCE STREAM:</span>
+            <span class="meta-val" id="streamUrlLabel">http://localhost:8000/live/stream.m3u8</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAROT GAME STREAM CONTAINER -->
+      <div class="tarot-stream-container hapa-panel" data-variant="notch" style="margin-top: 0.5rem;">
+        <div class="panel-head">
+          <span>[ TAROT GAME STREAM // MIRRORED ENGINE ]</span>
+          <span class="stream-source-label" id="tarotSourceLabel">PORT 8797 (THREE.JS)</span>
+        </div>
+        <div class="viewport-wrapper" style="aspect-ratio: auto; height: 480px; overflow: hidden; background: #000;">
+          <iframe id="tarotIframe" src="http://localhost:8797/?view=tarot&embed=true&role=subscriber" style="width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+        <div class="stream-meta-footer">
+          <div class="meta-item">
+            <span class="meta-label">SOURCE TAROT:</span>
+            <span class="meta-val" id="tarotUrlLabel">http://localhost:8797/?view=tarot&embed=true</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSCRIBER TELEMETRY FEED -->
+      <div class="status-summary hapa-panel" data-variant="notch">
+        <div class="panel-head">
+          <span>[ SYSTEM SUMMARY // CLIENT STATISTICS ]</span>
+        </div>
+        <div class="system-logs">
+          <div class="log-entry">
+            <span class="log-time">[00:00:00]</span>
+            <span class="log-text">Subscriber Node client initialized successfully. Listening on Port 8797 loopback channels.</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">[00:00:02]</span>
+            <span class="log-text">WebRTC BroadcastChannel connection established. Synchronizing with Staging Node...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: PHONE BRIDGE TELEMETRY MIRROR -->
+    <section class="right-panel">
+
+      <!-- PHONE BRIDGE STATUS -->
+      <div class="phone-bridge-panel hapa-panel" data-variant="notch">
+        <div class="panel-head">
+          <span>[ PEER BRIDGE // WEBRTC TUNNEL ]</span>
+        </div>
+
+        <div class="bridge-body">
+          <p class="bridge-desc">Displays the real-time synced device parameters and state streams mirrored from the Staging Node operator console.</p>
+
+          <!-- CONNECTION STATISTICS -->
+          <div class="telemetry-box">
+            <div class="readout-row">
+              <span class="readout-lbl">BRIDGE STATE</span>
+              <span class="readout-val font-mono text-cyan" id="bridgeState">OFFLINE</span>
+            </div>
+            <div class="readout-row">
+              <span class="readout-lbl">PEER LATENCY</span>
+              <span class="readout-val font-mono" id="bridgeLatency">-- ms</span>
+            </div>
+            <div class="readout-row">
+              <span class="readout-lbl">CLIENT DEVICE</span>
+              <span class="readout-val font-mono" id="bridgeDevice">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GYROSCOPE HUD -->
+      <div class="gyro-panel hapa-panel" data-variant="notch">
+        <div class="panel-head">
+          <span>[ TELEMETRY HUD // GYROSCOPIC MIRROR ]</span>
+        </div>
+
+        <div class="gyro-body">
+
+          <!-- 3D Device Mesh -->
+          <div class="canvas-3d-wrapper">
+            <div class="device-mesh" id="deviceMesh">
+              <div class="face front"><span>Hapa.ai</span></div>
+              <div class="face back"></div>
+              <div class="face left"></div>
+              <div class="face right"></div>
+              <div class="face top"></div>
+              <div class="face bottom"></div>
+            </div>
+            <div class="grid-floor"></div>
+          </div>
+
+          <!-- Gyro values HUD (Read-only) -->
+          <div class="gyro-readouts-hud">
+            <div class="hud-item">
+              <div class="hud-lbl">ALPHA (Yaw)</div>
+              <div class="hud-val" id="valAlpha">0°</div>
+              <div class="hud-bar-wrapper">
+                <div class="hud-bar" id="barAlpha" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="hud-item">
+              <div class="hud-lbl">BETA (Pitch)</div>
+              <div class="hud-val" id="valBeta">0°</div>
+              <div class="hud-bar-wrapper">
+                <div class="hud-bar" id="barBeta" style="width: 50%;"></div>
+              </div>
+            </div>
+
+            <div class="hud-item">
+              <div class="hud-lbl">GAMMA (Roll)</div>
+              <div class="hud-val" id="valGamma">0°</div>
+              <div class="hud-bar-wrapper">
+                <div class="hud-bar" id="barGamma" style="width: 50%;"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js?v=20"></script>
+</body>
+</html>

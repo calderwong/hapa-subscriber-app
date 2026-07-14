@@ -1,0 +1,590 @@
+:root {
+  --bg-deep: #02040a;
+  --bg: #050914;
+  --bg-raised: #09111f;
+  --panel-bg: rgba(10, 18, 33, 0.72);
+  --border-color: rgba(0, 243, 255, 0.18);
+  --glow-color: rgba(0, 243, 255, 0.3);
+  --cyan: #00f3ff;
+  --magenta: #ff00ff;
+  --gold: #f6c96d;
+  --ink: #f8f3e7;
+  --muted: #aeb9ca;
+  --red: #ff4d6d;
+  --green: #39ff14;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(255, 0, 255, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(0, 243, 255, 0.03) 0px, transparent 50%),
+    linear-gradient(rgba(0, 243, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan);
+}
+
+/* HEADER STYLE */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(2, 4, 10, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--cyan);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px var(--glow-color);
+  position: relative;
+}
+.brand-logo::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  background: var(--magenta);
+}
+
+.brand-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.35rem;
+  letter-spacing: 0.1em;
+  font-weight: bold;
+  background: linear-gradient(90deg, var(--cyan), var(--ink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+.header-readouts {
+  display: flex;
+  gap: 2rem;
+}
+
+.readout-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.readout-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.readout-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+.status-online {
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--green);
+}
+
+/* LAYOUT CONTAINER */
+.cockpit {
+  flex: 1;
+  display: flex;
+  padding: 1.5rem 2rem;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.left-panel {
+  flex: 1.8;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+}
+
+/* GENERAL PANEL GRAMMAR */
+.hapa-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  position: relative;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.hapa-panel:hover {
+  border-color: rgba(0, 243, 255, 0.35);
+  box-shadow: 0 4px 30px rgba(0, 243, 255, 0.05);
+}
+
+.hapa-panel[data-variant="notch"] {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  background: rgba(0, 243, 255, 0.04);
+  border-bottom: 1px solid var(--border-color);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* VIDEO PORT VIEWPORT */
+.video-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.viewport-wrapper {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-color);
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fallback Overlay */
+.fallback-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 9, 20, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  transition: opacity 0.5s ease;
+}
+
+.fallback-content {
+  text-align: center;
+  max-width: 400px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fallback-icon {
+  width: 48px;
+  height: 48px;
+  border: 2px dashed var(--magenta);
+  transform: rotate(45deg);
+  position: relative;
+  animation: rotateSweep 8s infinite linear;
+}
+@keyframes rotateSweep {
+  100% { transform: rotate(405deg); }
+}
+
+.fallback-content h3 {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.25rem;
+  color: var(--magenta);
+  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+}
+
+.fallback-content p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.fallback-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  background: rgba(255, 0, 255, 0.1);
+  color: var(--magenta);
+  border: 1px solid var(--magenta);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  margin-top: 0.5rem;
+}
+
+/* Phone PiP Overlay */
+.phone-pip-overlay {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  width: 160px;
+  height: 100px;
+  border: 1px solid var(--magenta);
+  background: #000;
+  box-shadow: 0 4px 15px rgba(255, 0, 255, 0.15);
+  display: none;
+  flex-direction: column;
+  z-index: 6;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: transform 0.1s ease;
+}
+
+.pip-header {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--magenta);
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 0, 255, 0.05);
+  border-bottom: 1px solid var(--magenta);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pip-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--magenta);
+  border-radius: 50%;
+  animation: blink 1s infinite alternate;
+}
+
+.pip-body {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.pip-mock-video {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #250930 0%, #000 80%);
+  position: relative;
+}
+
+.pip-mock-video .grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 0, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 255, 0.05) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.pip-scanline {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(180deg, transparent, var(--magenta), transparent);
+  animation: scan 2s infinite linear;
+}
+
+/* STREAM META FOOTER */
+.stream-meta-footer {
+  padding: 1rem 1.5rem;
+  background: rgba(2, 4, 10, 0.4);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.meta-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.meta-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--cyan);
+}
+
+/* SYSTEM LOGS */
+.system-logs {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.log-time {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--gold);
+}
+
+.log-text {
+  color: var(--muted);
+}
+
+/* PHONE BRIDGE MIRROR */
+.phone-bridge-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.bridge-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bridge-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.telemetry-box {
+  background: rgba(2, 4, 10, 0.5);
+  border: 1px solid rgba(139, 166, 214, 0.08);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.readout-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.readout-lbl {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.readout-val.font-mono {
+  font-family: 'Share Tech Mono', monospace;
+}
+.readout-val.text-cyan {
+  color: var(--cyan);
+}
+
+/* GYROSCOPE VISUALIZER & HUD */
+.gyro-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.gyro-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.canvas-3d-wrapper {
+  height: 180px;
+  background: #010409;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 600px;
+  overflow: hidden;
+}
+
+.grid-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background-image: linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+  background-size: 15px 15px;
+  transform: rotateX(75deg);
+  transform-origin: bottom center;
+  z-index: 1;
+}
+
+.device-mesh {
+  width: 70px;
+  height: 120px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(25deg) rotateY(-25deg) rotateZ(0deg);
+  transition: transform 0.1s ease-out;
+  z-index: 2;
+}
+
+.face {
+  position: absolute;
+  background: rgba(10, 18, 33, 0.9);
+  border: 1.5px solid var(--border-color);
+  box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.face span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--cyan);
+  letter-spacing: 0.05em;
+  transform: rotate(-90deg);
+  text-transform: uppercase;
+}
+
+.face.front  { width: 70px; height: 120px; transform: translateZ(10px); border-color: var(--cyan); }
+.face.back   { width: 70px; height: 120px; transform: rotateY(180deg) translateZ(10px); }
+.face.left   { width: 20px; height: 120px; transform: rotateY(-90deg) translateZ(10px); left: 25px; }
+.face.right  { width: 20px; height: 120px; transform: rotateY(90deg) translateZ(10px); left: 25px; }
+.face.top    { width: 70px; height: 20px;  transform: rotateX(90deg) translateZ(10px); top: 50px; }
+.face.bottom { width: 70px; height: 20px;  transform: rotateX(-90deg) translateZ(110px); top: 50px; }
+
+/* GYROSCOPE HUD READOUTS */
+.gyro-readouts-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hud-lbl {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.hud-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+.hud-bar-wrapper {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-raised);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hud-bar {
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+  transition: width 0.1s ease-out;
+}
+#barBeta, #barGamma {
+  background: var(--cyan);
+}
