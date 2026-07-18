@@ -10,6 +10,24 @@ Use Hapa as an artist kit. Apps and nodes are work surfaces or specialized paint
 Calder welcomes **for-profit and nonprofit teams and organizations** to suggest a clearly attributed ecosystem presence, service integration, public-interest pilot, connector, Card/Deck, agent route, or future decentralized-commerce experiment. This is an open invitation to explore, not a promise of partnership, acceptance, compatibility, decentralization, funding, commerce capability, or commercial outcome. Canonical guidance: `$HAPA_FRONT_DOOR_ROOT/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md` ([public copy](https://github.com/calderwong/hapa/blob/main/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)).
 <!-- HAPA_ECOSYSTEM_CONTEXT_END -->
 
+## Place in the Hapa artist kit
+
+Subscriber App is a visual sketch of a subscriber-facing Hapa surface. It is a
+small jump-off point for discussing navigation, presentation, and interaction
+before choosing or connecting a real data owner.
+
+| Question | Truthful answer |
+| --- | --- |
+| Best jump-off point for | Reviewing or iterating a standalone subscriber UI concept with no service setup. |
+| Inputs it uses | The static HTML, CSS, and in-browser sample state committed in this repository. |
+| Outputs or authority | None beyond browser-local presentation. It does not acknowledge Cards, persist subscriptions, authenticate users, call a Hapa node, or mutate another repository. |
+| Nearest future neighbor | [Hapa Overwind](https://github.com/calderwong/hapa-overwind-node) is the acknowledged Card subscriber-truth service, but this prototype is not currently connected to it. |
+| Commerce boundary | Any membership, entitlement, payment, marketplace, or decentralized-commerce behavior shown or imagined here is conceptual until a separately documented service and receipt contract exists. |
+
+**Current state:** `first-pass-static-prototype`. The verified product surface
+is only the static browser UI. The name “Subscriber App” describes the intended
+experience, not an implemented subscription service.
+
 Hapa Subscriber App is a standalone local browser interface for the Hapa subscriber experience. Its current verified surface is the static UI in `index.html`, `app.js`, and `app.css`.
 
 ## Current interface
@@ -26,3 +44,9 @@ This repository is a small UI prototype. Do not infer a subscriber service, dura
 
 Inspect the page locally and validate the static files with the narrowest browser or syntax check appropriate to the change. Read `docs/INTERFACES.md` and `AGENTS.md` before extending the surface.
 
+## Publication and license boundary
+
+The current Hapa UI prototype is attributed to Hapa.ai / Calder Wong unless a
+file says otherwise. No repository-wide license grant is currently declared.
+Public visibility does not create a hosted service, an endorsement, or
+permission to reuse third-party names or material that may later be referenced.

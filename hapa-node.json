@@ -1,1 +1,38 @@
-{"node_type":"hapa-subscriber-app","canonical_id":"hapa-subscriber-app","aliases":["Hapa Subscriber App"],"display_name":"Hapa Subscriber App","owner":"Hapa","implementation_root":"/Users/calderwong/Desktop/hapa-subscriber-app","use_case":"Standalone browser interface for the Hapa subscriber experience.","auth_type":"static_local_browser","capabilities":["subscriber-browser-ui"],"ui":{"entry":"index.html","assets":["app.js","app.css"],"launch":"open index.html or serve the directory locally"},"parity":{"api":false,"cli":false,"ui":true,"scope":"Static browser UI; no HTTP API or standalone CLI is declared."},"docs":{"interfaces":"docs/INTERFACES.md"}}
+{
+  "schemaVersion": "hapa.node.v1",
+  "node_type": "hapa-subscriber-app",
+  "canonical_id": "hapa-subscriber-app",
+  "aliases": [
+    "Hapa Subscriber App"
+  ],
+  "display_name": "Hapa Subscriber App",
+  "owner": "Hapa.ai / Calder Wong",
+  "status": "first-pass-static-prototype",
+  "implementation_root": ".",
+  "use_case": "Standalone static-browser concept for a future Hapa subscriber experience.",
+  "auth_type": "static_local_browser",
+  "capabilities": [
+    "subscriber-browser-ui"
+  ],
+  "relationships": {
+    "futureSubscriberTruthService": "hapa-overwind-node",
+    "currentConnection": "none"
+  },
+  "ui": {
+    "entry": "index.html",
+    "assets": [
+      "app.js",
+      "app.css"
+    ],
+    "launch": "open index.html or serve the directory locally"
+  },
+  "parity": {
+    "api": false,
+    "cli": false,
+    "ui": true,
+    "scope": "Static browser UI only; no service, persistence, subscription contract, HTTP API, or standalone CLI is declared."
+  },
+  "docs": {
+    "interfaces": "docs/INTERFACES.md"
+  }
+}

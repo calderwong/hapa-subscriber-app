@@ -13,7 +13,31 @@
 
 ## Repository role
 
-This is the canonical local source root for **hapa subscriber app**. Read `README.md` and `hapa-node.json` before implementation, and preserve the declared UI, CLI, API, data, and Hapa coordination boundaries.
+`hapa-subscriber-app` is a static browser-only sketch of a future
+subscriber-facing Hapa experience. Its current surface is `index.html`,
+`app.js`, and `app.css`; no backend, persistence, subscription contract,
+authentication service, API, CLI, Card acknowledgement, or commerce rail is
+implemented.
+
+## Capability orientation for agents
+
+- **Paint/work surface:** presentation and interaction exploration only.
+- **Jump-off material:** committed static sample state. Treat labels, counts,
+  memberships, entitlements, and commerce concepts as UI copy unless a future
+  source contract says otherwise.
+- **Current claim:** `first-pass-static-prototype`; the app name is a design
+  direction, not evidence of a working subscription service.
+- **Nearest service boundary:** Hapa Overwind owns acknowledged Card subscriber
+  truth, but this repository has no connection to it.
+- **Authority:** browser-local interaction cannot write another Hapa node or
+  create identity, payment, entitlement, partnership, or decentralization
+  receipts.
+- **Ownership:** Hapa-authored UI remains Hapa-owned; third-party names and
+  materials retain their owners. No repository-wide license is declared.
+
+Read `README.md`, `hapa-node.json`, and `docs/INTERFACES.md` before
+implementation. If adding a service, establish its source owner, auth, custody,
+lineage, and verification contract before changing the prototype's claims.
 
 ## Safe edit boundaries
 
@@ -21,6 +45,8 @@ This is the canonical local source root for **hapa subscriber app**. Read `READM
 - Preserve source provenance and append-only Hapa board/event history.
 - Prefer loopback defaults for local services and do not broaden authority through implementation convenience.
 - Verify the relevant package, runtime, smoke, and UI checks documented by the repository before handoff.
+- Keep the manifest's API/CLI/UI parity false/false/true until executable
+  evidence supports a narrower update.
 
 ## New Application Build Gate
 
