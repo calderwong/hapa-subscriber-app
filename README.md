@@ -20,7 +20,7 @@ before choosing or connecting a real data owner.
 | --- | --- |
 | Best jump-off point for | Reviewing or iterating a standalone subscriber UI concept with no service setup. |
 | Inputs it uses | The static HTML, CSS, and in-browser sample state committed in this repository. |
-| Outputs or authority | None beyond browser-local presentation. It does not acknowledge Cards, persist subscriptions, authenticate users, call a Hapa node, or mutate another repository. |
+| Outputs or authority | None beyond browser-local presentation. It does not acknowledge Cards, persist subscriptions, authenticate users or mutate another repository. The static shell can embed/load supplied media and Tarot URLs; that is not a subscriber-truth integration. |
 | Nearest future neighbor | [Hapa Overwind](https://github.com/calderwong/hapa-overwind-node) is the acknowledged Card subscriber-truth service, but this prototype is not currently connected to it. |
 | Commerce boundary | Any membership, entitlement, payment, marketplace, or decentralized-commerce behavior shown or imagined here is conceptual until a separately documented service and receipt contract exists. |
 
@@ -50,3 +50,28 @@ The current Hapa UI prototype is attributed to Hapa.ai / Calder Wong unless a
 file says otherwise. No repository-wide license grant is currently declared.
 Public visibility does not create a hosted service, an endorsement, or
 permission to reuse third-party names or material that may later be referenced.
+
+## Local preview example
+
+With Python 3 available, serve this checkout on an unused loopback port:
+
+```sh
+python3 -m http.server 8130 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8130/`; stop the foreground preview with Ctrl-C. This is
+an ordinary static-file preview, not a product API or subscription service.
+No package install or app build is configured for the static files.
+
+The page uses remote Google Fonts/HLS.js resources, embeds a local Tarot URL
+on port 8797 and listens on the browser's `hapa-live-bridge` BroadcastChannel.
+Messages can supply stream/iframe URLs and display state. The fallback media
+path is workstation-specific and is not shipped with the source; missing media
+or an unavailable iframe does not establish service readiness. Displayed phone
+connection and latency labels are presentation data, not a measured WebRTC proof.
+This preview does not start those media/Tarot owners or connect to Overwind.
+
+## Documentation
+
+Use the [documentation index](docs/INDEX.md) for source, interface and
+verification boundaries.
