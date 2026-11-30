@@ -1,4 +1,4 @@
-{
+{"id":"hapa-subscriber-app","name":"Hapa Subscriber App","intention":"Standalone static-browser concept for a future Hapa subscriber experience.",
   "schemaVersion": "hapa.node.v1",
   "node_type": "hapa-subscriber-app",
   "canonical_id": "hapa-subscriber-app",
