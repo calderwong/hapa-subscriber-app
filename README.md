@@ -75,3 +75,7 @@ This preview does not start those media/Tarot owners or connect to Overwind.
 
 Use the [documentation index](docs/INDEX.md) for source, interface and
 verification boundaries.
+
+## Interface checks
+
+[Compare the documented interfaces](docs/FEATURE_PARITY.md) and see what each check can establish for this source edition.
