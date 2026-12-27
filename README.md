@@ -47,7 +47,8 @@ Inspect the page locally and validate the static files with the narrowest browse
 ## Publication and license boundary
 
 The current Hapa UI prototype is attributed to Hapa.ai / Calder Wong unless a
-file says otherwise. No repository-wide license grant is currently declared.
+file says otherwise. [MIT](LICENSE): free to use, change and sell. The notice stays with it. Who made it, what is in it from others and what is not given: [NOTICE.md](NOTICE.md). Why this license: [Licenses and credit](https://github.com/calderwong/hapa/blob/main/docs/LICENSING.md).
+
 Public visibility does not create a hosted service, an endorsement, or
 permission to reuse third-party names or material that may later be referenced.
 

@@ -33,7 +33,8 @@ implemented.
   create identity, payment, entitlement, partnership, or decentralization
   receipts.
 - **Ownership:** Hapa-authored UI remains Hapa-owned; third-party names and
-  materials retain their owners. No repository-wide license is declared.
+  materials retain their owners. The license is MIT, see
+  `LICENSE` and `NOTICE.md`.
 
 Read `README.md`, `hapa-node.json`, and `docs/INTERFACES.md` before
 implementation. If adding a service, establish its source owner, auth, custody,
